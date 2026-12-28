@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CATEGORIES, CONTACTS, CREDITS, VideoTrack } from '../data/portfolio';
+import { createTilt3DHandlers } from '../hooks/useTilt3D';
 
 interface AboutAndContactProps {
   preselectedTrack: VideoTrack | null;
@@ -62,8 +63,13 @@ export function AboutAndContact({
         aria-labelledby="aboutTitle"
         style={{ paddingTop: 0 }}
       >
-        <div className="about">
-          <div className="me" role="img" aria-label="Illustrated studio portrait of Israel">
+        <div className="about about-3d">
+          <div
+            className="me me-3d"
+            role="img"
+            aria-label="Illustrated studio portrait of Israel"
+            {...createTilt3DHandlers(9, 14)}
+          >
             <div className="frame">
               <svg viewBox="0 0 240 300" className="w-full h-full" aria-hidden="true">
                 <defs>

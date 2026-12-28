@@ -80,10 +80,10 @@ a {
 
 .wrap {
   width: 100%;
-  max-width: 1240px;
+  max-width: min(1680px, 100%);
   margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-left: max(clamp(16px, 3.2vw, 56px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(16px, 3.2vw, 56px), env(safe-area-inset-right, 0px));
 }
 
 .page {
@@ -603,6 +603,81 @@ section {
   background: linear-gradient(var(--yellow) 0 28%, #14102A 28% 72%, var(--yellow) 72%);
 }
 
+.danfo.danfo-kinetic {
+  position: relative;
+  height: 44px;
+  overflow: hidden;
+  background: linear-gradient(
+    var(--yellow) 0 22%,
+    #14102A 22% 78%,
+    var(--yellow) 78% 100%
+  );
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(20, 16, 42, 0.18);
+}
+
+.danfo-track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  width: 200%;
+  animation: danfoSlide 14s linear infinite;
+  will-change: transform;
+}
+
+.danfo-kinetic:hover .danfo-track {
+  animation-duration: 6s;
+}
+
+.danfo-seg {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.danfo-chevrons {
+  position: absolute;
+  inset: 22% 0;
+  background: repeating-linear-gradient(
+    -55deg,
+    rgba(255, 210, 31, 0.22) 0 10px,
+    transparent 10px 26px,
+    rgba(255, 79, 163, 0.24) 26px 32px,
+    transparent 32px 52px
+  );
+}
+
+.danfo-ticks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 10px;
+  transform: translateY(-50%);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--cream) 0 2px,
+      transparent 2px 18px,
+      var(--lime) 18px 20px,
+      transparent 20px 36px,
+      var(--pink) 36px 39px,
+      transparent 39px 72px
+    );
+  opacity: 0.9;
+}
+
+@keyframes danfoSlide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /* Sections */
 .section {
   padding-block: 80px;
@@ -696,6 +771,7 @@ section {
   --tilt: 0deg;
   display: flex;
   flex-direction: column;
+  height: 100%;
   min-width: 0;
   background: var(--card);
   color: var(--card-fg);
@@ -705,23 +781,12 @@ section {
   text-align: left;
   padding: 0;
   cursor: pointer;
-  transform: rotate(var(--tilt));
-  transition: transform 0.2s, box-shadow 0.2s;
-  animation: pop 0.5s backwards;
-  animation-delay: calc(var(--i, 0) * 60ms);
-}
-
-.vcard:nth-child(odd) {
-  --tilt: -0.8deg;
-}
-
-.vcard:nth-child(even) {
-  --tilt: 0.8deg;
+  transition: transform 0.16s ease-out, box-shadow 0.16s ease-out;
 }
 
 .vcard:hover {
-  transform: rotate(0deg) translateY(-6px);
-  box-shadow: 10px 10px 0 var(--line);
+  transform: translateY(-4px);
+  box-shadow: 9px 10px 0 var(--line);
 }
 
 .cat-vlogs {
@@ -832,13 +897,14 @@ section {
 }
 
 .vcard:hover .play {
-  transform: scale(1.14) rotate(-8deg);
+  transform: scale(1.08);
 }
 
 .tc,
 .rec,
 .ibadge,
-.eqm {
+.eqm,
+.vfmt {
   position: absolute;
   z-index: 1;
   display: flex;
@@ -853,6 +919,12 @@ section {
 
 .tc {
   left: 10px;
+  bottom: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vfmt {
+  right: 10px;
   bottom: 10px;
   font-variant-numeric: tabular-nums;
 }
@@ -913,10 +985,11 @@ section {
 .vcard:hover .eqm i:nth-child(4) { animation-delay: -0.1s; }
 
 .vbody {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 16px 18px 20px;
+  padding: 18px 20px 22px;
   width: 100%;
 }
 
@@ -924,6 +997,7 @@ section {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
 }
 
@@ -939,8 +1013,8 @@ section {
 }
 
 .vtrack {
-  font: 400 12px var(--f-mono);
-  letter-spacing: 0.1em;
+  font: 700 12px var(--f-mono);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -957,9 +1031,63 @@ section {
 }
 
 .watch {
+  margin-top: auto;
+  padding-top: 6px;
   font: 700 14px var(--f-mono);
   text-transform: uppercase;
   letter-spacing: 0.05em;
+}
+
+.gallery-groups {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(44px, 5vw, 68px);
+}
+
+.gallery-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid var(--line);
+}
+
+.gallery-group-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gallery-group-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--c);
+  color: var(--on);
+  flex: none;
+}
+
+.gallery-group-badge svg {
+  width: 20px;
+  height: 20px;
+}
+
+.gallery-group-head h3 {
+  font: 900 clamp(20px, 2.2vw, 28px)/1.1 var(--f-display);
+  text-transform: uppercase;
+}
+
+.gallery-group-count {
+  font: 700 13px var(--f-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 /* On rotation */
@@ -1593,10 +1721,462 @@ html.still *::after {
   from { opacity: 0; transform: translateY(18px) rotate(var(--tilt)) scale(0.96); }
 }
 
+.video-modal-shell {
+  animation: modalIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.video-stage-enter {
+  animation: stageFade 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.modal-reel-strip {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--line) 25%, transparent) transparent;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes stageFade {
+  from {
+    opacity: 0.4;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Big-scale layout & typography enhancement for main#top */
+main#top .hero {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(40px, 5vw, 88px);
+  padding-block: clamp(56px, 6.5vw, 108px);
+}
+
+main#top .kicker {
+  font-size: clamp(13px, 0.95vw, 15px);
+  margin-bottom: 26px;
+}
+
+main#top .hero-title {
+  font-size: clamp(42px, 7.2vw, 124px);
+  line-height: 0.98;
+}
+
+main#top .lede {
+  max-width: 52ch;
+  margin-top: 32px;
+  font-size: clamp(19px, 1.45vw, 24px);
+  line-height: 1.5;
+}
+
+main#top .cta {
+  gap: 18px;
+  margin-top: 36px;
+}
+
+main#top .btn {
+  min-height: 54px;
+  padding: 0 28px;
+  font-size: 17px;
+}
+
+main#top .stage {
+  max-width: clamp(380px, 38vw, 660px);
+}
+
+main#top .fl {
+  width: clamp(58px, 5vw, 80px);
+  height: clamp(58px, 5vw, 80px);
+}
+
+main#top .fl svg {
+  width: clamp(28px, 2.5vw, 42px);
+  height: clamp(28px, 2.5vw, 42px);
+}
+
+main#top .sticker {
+  width: clamp(104px, 9.5vw, 148px);
+  height: clamp(104px, 9.5vw, 148px);
+}
+
+main#top .stage-note {
+  font-size: clamp(26px, 2.3vw, 36px);
+}
+
+main#top .ticker ul {
+  padding: 18px 20px;
+  gap: 36px;
+}
+
+main#top .ticker li {
+  gap: 36px;
+  font-size: clamp(22px, 2vw, 30px);
+}
+
+main#top .danfo {
+  height: 44px;
+}
+
+main#top .danfo.danfo-kinetic {
+  height: 52px;
+}
+
+main#top .section {
+  padding-block: clamp(76px, 7.5vw, 124px);
+}
+
+main#top .sec-head {
+  gap: 24px;
+  margin-bottom: 44px;
+}
+
+main#top .sec-title {
+  font-size: clamp(34px, 5.6vw, 84px);
+  line-height: 0.98;
+}
+
+main#top .sec-note {
+  max-width: 320px;
+  font-size: clamp(26px, 2.2vw, 34px);
+}
+
+main#top .chip {
+  min-height: 48px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+
+main#top .count {
+  font-size: 15px;
+  margin-bottom: 32px;
+}
+
+main#top .grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 42px 34px;
+}
+
+main#top .play {
+  width: 72px;
+  height: 72px;
+}
+
+main#top .vbody {
+  gap: 12px;
+  padding: 20px 22px 24px;
+}
+
+main#top .vtitle {
+  font-size: clamp(19px, 1.35vw, 23px);
+}
+
+main#top .vmeta,
+main#top .watch {
+  font-size: 15px;
+}
+
+main#top .svc-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 36px 32px;
+}
+
+main#top .svc-top {
+  padding: 13px 22px;
+  font-size: 14px;
+}
+
+main#top .svc-body {
+  padding: 24px 22px 28px;
+}
+
+main#top .svc h3 {
+  font-size: clamp(21px, 1.55vw, 25px);
+}
+
+main#top .svc p {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+main#top .every {
+  margin-top: 48px;
+  padding: 28px 30px;
+  gap: 14px 16px;
+}
+
+main#top .every strong {
+  font-size: 18px;
+}
+
+main#top .every span {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+main#top .steps {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 34px;
+}
+
+main#top .step .n {
+  width: 60px;
+  height: 60px;
+  font-size: 20px;
+}
+
+main#top .step h3 {
+  font-size: 20px;
+}
+
+main#top .step p {
+  font-size: 17px;
+}
+
+main#top .deck {
+  gap: clamp(40px, 5vw, 72px);
+}
+
+main#top .pads {
+  gap: 18px;
+  padding: 24px;
+}
+
+main#top .pad .pl {
+  font-size: clamp(11px, 1.35vw, 15px);
+}
+
+main#top .deck-note p {
+  font-size: clamp(19px, 1.45vw, 22px);
+}
+
+main#top .about {
+  gap: clamp(44px, 5.5vw, 84px);
+}
+
+main#top .me {
+  max-width: 410px;
+  padding: 14px 14px 64px;
+}
+
+main#top .me .cap {
+  font-size: 30px;
+}
+
+main#top .about p {
+  max-width: 58ch;
+  font-size: clamp(19px, 1.35vw, 22px);
+}
+
+main#top .credits {
+  max-width: 520px;
+}
+
+main#top .credits div {
+  padding: 12px 20px;
+}
+
+main#top .credits dd {
+  font-size: 18px;
+}
+
+main#top .contact {
+  gap: clamp(36px, 5vw, 68px);
+  padding: clamp(28px, 5.5vw, 72px);
+}
+
+main#top .contact h2 {
+  font-size: clamp(36px, 5.6vw, 74px);
+  line-height: 0.98;
+}
+
+main#top .contact .sub {
+  font-size: clamp(18px, 1.35vw, 21px);
+}
+
+main#top .contact-row {
+  padding: 18px 20px;
+}
+
+main#top .contact-row .val {
+  font-size: clamp(18px, 1.3vw, 21px);
+}
+
+@media (max-width: 900px) {
+  main#top .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+}
+
+/* 3D Experience Layer */
+.stage-3d {
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.hero-3d-canvas-mount {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hero-3d-canvas-mount:active {
+  cursor: grabbing;
+}
+
+.stage-3d .stage-note {
+  left: 50%;
+  bottom: -14px;
+  transform: translateX(-50%) rotate(-2deg);
+  white-space: nowrap;
+  pointer-events: none;
+  color: var(--pop);
+}
+
+.svc-grid-3d,
+.about-3d {
+  perspective: 1250px;
+}
+
+.svc-3d {
+  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
+    translateZ(var(--tz, 0px));
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.svc-3d:hover {
+  box-shadow: 10px 14px 0 var(--line), 0 22px 34px -14px rgba(20, 16, 42, 0.32);
+}
+
+.svc-3d .svc-top {
+  transform: translateZ(14px);
+}
+
+.svc-3d .svc-body {
+  transform: translateZ(6px);
+}
+
+.me-3d {
+  transform-style: preserve-3d;
+  transform: perspective(1050px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
+    rotateZ(-3deg) translateZ(var(--tz, 0px));
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.me-3d:hover {
+  transform: perspective(1050px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
+    rotateZ(-1deg) translateZ(var(--tz, 14px));
+  box-shadow: 10px 14px 0 var(--line), 0 24px 36px -14px rgba(20, 16, 42, 0.35);
+}
+
+.me-3d .cap {
+  transform: translateZ(16px);
+}
+
+/* Tactile 3D hardware console for Beat Pad */
+.deck {
+  perspective: 1300px;
+}
+
+.pads {
+  transform-style: preserve-3d;
+  transform: rotateX(6deg) rotateY(-4deg);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 10px 14px 0 var(--line), 0 24px 40px -16px rgba(20, 16, 42, 0.42);
+}
+
+.pads:hover {
+  transform: rotateX(2deg) rotateY(-1deg);
+}
+
+.pad {
+  transform: translateZ(8px);
+  box-shadow: 0 7px 0 #F3EBDD, 4px 10px 0 rgba(0, 0, 0, 0.42);
+  transition: transform 0.08s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.08s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.08s ease;
+}
+
+.pad:hover {
+  transform: translateZ(12px) translateY(-1px);
+  box-shadow: 0 9px 0 #F3EBDD, 5px 12px 0 rgba(0, 0, 0, 0.48);
+}
+
+.pad.hit,
+.pad:active {
+  transform: translateY(5px) translateZ(1px) rotateX(-5deg) scale(0.975);
+  box-shadow: 0 2px 0 #F3EBDD, 1px 4px 0 rgba(0, 0, 0, 0.35);
+  filter: brightness(1.18);
+}
+
+/* 3D depth on Process badges, Contact billboard & rows */
+.step .n {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
+}
+
+.step:hover .n {
+  transform: translateY(-4px) translateZ(10px) rotate(-6deg);
+  box-shadow: 5px 7px 0 var(--line);
+}
+
+.contact {
+  box-shadow: 10px 12px 0 var(--line), 0 28px 46px -18px rgba(20, 16, 42, 0.38);
+}
+
+.contact-row {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+
+.contact-row:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 5px 5px 0 #fff;
+}
+
+html.still .vcard-3d,
+html.still .svc-3d,
+html.still .me-3d,
+html.still .pads {
+  transform: none !important;
+  transition: none !important;
+}
+
+@media (hover: none) {
+  .pads {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
   }
+  .vcard-3d,
+  .svc-3d,
+  .me-3d,
+  .pads {
+    transform: none !important;
+  }
 }
+
