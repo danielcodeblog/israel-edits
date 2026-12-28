@@ -6,7 +6,6 @@ import {
   PROCESS_STEPS,
   SERVICES,
 } from '../data/portfolio';
-import { createTilt3DHandlers } from '../hooks/useTilt3D';
 import { SvgIcon } from './Icons';
 
 export function CategoryTicker(): React.JSX.Element {
@@ -117,27 +116,19 @@ export function ServicesAndProcess(): React.JSX.Element {
           <p className="sec-note">rates on request</p>
         </div>
 
-        <div className="svc-grid svc-grid-3d">
-          {SERVICES.map((svc) => {
-            const tiltHandlers = createTilt3DHandlers(6, 10);
-            return (
-              <article
-                key={svc.title}
-                className={`svc svc-3d cat-${svc.cat}`}
-                onPointerMove={tiltHandlers.onPointerMove}
-                onPointerLeave={tiltHandlers.onPointerLeave}
-              >
-                <div className="svc-top">
-                  {svc.tag}
-                  <SvgIcon id={svc.icon} />
-                </div>
-                <div className="svc-body">
-                  <h3>{svc.title}</h3>
-                  <p>{svc.description}</p>
-                </div>
-              </article>
-            );
-          })}
+        <div className="svc-grid">
+          {SERVICES.map((svc) => (
+            <article key={svc.title} className={`svc cat-${svc.cat}`}>
+              <div className="svc-top">
+                {svc.tag}
+                <SvgIcon id={svc.icon} />
+              </div>
+              <div className="svc-body">
+                <h3>{svc.title}</h3>
+                <p>{svc.description}</p>
+              </div>
+            </article>
+          ))}
         </div>
 
         <div className="every">
