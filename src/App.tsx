@@ -5,7 +5,7 @@ import { Hero } from './components/Hero';
 import { IconSymbols } from './components/Icons';
 import { Navbar } from './components/Navbar';
 import { NowPlayingBar } from './components/NowPlayingBar';
-import { CategoryTicker, ServicesAndProcess } from './components/RotationAndServices';
+import { CategoryTicker, OnRotation, ServicesAndProcess } from './components/RotationAndServices';
 import { Tracklist } from './components/Tracklist';
 import { VideoTrack } from './data/portfolio';
 
@@ -60,18 +60,8 @@ export default function App(): React.JSX.Element {
           <Hero />
           <CategoryTicker />
           <Tracklist onBookSimilar={handleBookSimilar} />
-          <div className="danfo danfo-kinetic" aria-hidden="true">
-            <div className="danfo-track">
-              <div className="danfo-seg">
-                <span className="danfo-chevrons" />
-                <span className="danfo-ticks" />
-              </div>
-              <div className="danfo-seg">
-                <span className="danfo-chevrons" />
-                <span className="danfo-ticks" />
-              </div>
-            </div>
-          </div>
+          <div className="danfo" aria-hidden="true" />
+          <OnRotation />
           <ServicesAndProcess />
           <div className="danfo" aria-hidden="true" />
           <BeatPad />
