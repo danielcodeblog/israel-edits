@@ -90,19 +90,6 @@ export function Hero(): React.JSX.Element {
         <span className="fl fl3">
           <SvgIcon id="i-phones" />
         </span>
-        <span className="stage-note">hit play ↓</span>
-
-        <div className="sticker">
-          <svg className="ring" viewBox="0 0 124 124">
-            <defs>
-              <path id="circ" d="M62,62 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0" />
-            </defs>
-            <text>
-              <textPath href="#circ">Available for bookings • Available for bookings •</textPath>
-            </text>
-          </svg>
-          <SvgIcon id="i-star" className="star" />
-        </div>
       </div>
     </section>
   );
