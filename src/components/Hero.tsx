@@ -42,8 +42,8 @@ export function Hero(): React.JSX.Element {
           <span className="w3">into</span> <span className="w4">stories.</span>
         </h1>
         <p className="lede">
-          I edit videos for event planners, couples, creators and brands.{' '}
-          <mark>Clean cuts, good sound</mark> and a look that feels like the moment.
+          I make use of <mark>clean cuts, good sound design</mark>, and I have a way of making
+          you experience the function even without you being there.
         </p>
         <div className="cta">
           <a className="btn" href="#work">

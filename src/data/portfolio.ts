@@ -43,6 +43,7 @@ export interface ContactRow {
   label: string;
   value: string;
   hint: string;
+  href?: string;
 }
 
 export interface ServiceItem {
@@ -78,10 +79,27 @@ export type PadSoundId =
   | 'shaker'
   | 'bass';
 
+export const WHATSAPP_URL = 'https://wa.me/2349041653319';
+
 export const CONTACTS: ContactRow[] = [
-  { label: 'WhatsApp', value: '09041653319', hint: 'WhatsApp number' },
-  { label: 'Phone / WhatsApp', value: '09063083230', hint: 'Alternative phone number' },
-  { label: 'Email', value: 'ameduisrael673@gmail.com', hint: 'Email address' },
+  {
+    label: 'WhatsApp',
+    value: '+234 904 165 3319',
+    hint: 'Direct WhatsApp chat',
+    href: 'https://wa.me/2349041653319',
+  },
+  {
+    label: 'Phone / WhatsApp',
+    value: '09063083230',
+    hint: 'Alternative WhatsApp number',
+    href: 'https://wa.me/2349063083230',
+  },
+  {
+    label: 'Email',
+    value: 'ameduisrael673@gmail.com',
+    hint: 'Email address',
+    href: 'mailto:ameduisrael673@gmail.com',
+  },
   { label: 'Social media', value: '@Is_3ral', hint: 'Social media handle' },
 ];
 
@@ -316,7 +334,7 @@ export const SERVICES: ServiceItem[] = [
     icon: 'i-cassette',
     title: 'Vlogs and daily content',
     description:
-      'Fast, consistent edits for creators who post often. Same look and feel every episode.',
+      'Fast, consistent edits for creators who post often. Different look and feel every episode.',
   },
   {
     cat: 'talking',
@@ -404,10 +422,10 @@ export const PADS: PadItem[] = [
 ];
 
 export const CREDITS: Array<{ role: string; value: string }> = [
-  { role: 'Edited by', value: 'Israel' },
-  { role: 'Colour by', value: 'Israel' },
-  { role: 'Sound by', value: 'Israel' },
+  { role: 'Directed, shot & cut by', value: 'Israel (Is_3real)' },
+  { role: 'Colour & sound by', value: 'Israel' },
+  { role: 'Degree', value: 'International Relations' },
   { role: 'Cut in', value: 'DaVinci Resolve' },
   { role: 'Graphics in', value: 'Canva' },
-  { role: 'Recorded in', value: 'Nigeria' },
+  { role: 'Based in', value: 'Abuja, Nigeria' },
 ];

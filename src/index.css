@@ -509,8 +509,6 @@ section {
   border-radius: 50%;
   background: var(--lime);
   color: var(--ink);
-  border: 2px solid var(--line);
-  box-shadow: 4px 4px 0 var(--line);
 }
 
 .sticker svg.ring {
@@ -2008,3 +2006,239 @@ main#top .contact-row .val {
 .pl-title {
   font-size: clamp(15px, 1.15vw, 18px);
 }
+
+/* Editorial scroll motion & tactile micro-interactions */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--yellow), var(--pop), var(--lime));
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-p, 0));
+  pointer-events: none;
+  will-change: transform;
+}
+
+.nav-links a {
+  transition: background-color 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-links a:hover {
+  transform: translateY(-1px);
+}
+
+/* Hero initial staggered entrance */
+.hero .kicker,
+.hero .hero-title,
+.hero .lede,
+.hero .cta,
+.hero .stage {
+  animation: heroRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.hero .hero-title {
+  animation-delay: 0.06s;
+}
+
+.hero .lede {
+  animation-delay: 0.13s;
+}
+
+.hero .cta {
+  animation-delay: 0.2s;
+}
+
+.hero .stage {
+  animation: heroStageIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards;
+}
+
+/* Gentle layered depth on hero stage as user scrolls */
+.vinyl-wrap {
+  transform: translate3d(0, calc(var(--hero-y, 0) * 14px), 0);
+  transition: transform 0.12s linear;
+}
+
+.sleeve {
+  transform: rotate(-5deg) translate3d(0, calc(var(--hero-y, 0) * -14px), 0);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stage:hover .sleeve {
+  transform: rotate(-2.5deg) translate3d(0, calc(var(--hero-y, 0) * -14px - 5px), 0);
+  box-shadow: 11px 11px 0 var(--line);
+}
+
+.danfo {
+  background: repeating-linear-gradient(
+      90deg,
+      transparent 0 42px,
+      rgba(20, 16, 42, 0.16) 42px 48px
+    ),
+    linear-gradient(var(--yellow) 0 28%, #14102A 28% 72%, var(--yellow) 72%);
+  background-position-x: var(--band-shift, 0px), 0;
+}
+
+/* Tactile card & section micro-interactions */
+.svc {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.svc:hover {
+  transform: translateY(-5px);
+  box-shadow: 10px 10px 0 var(--line);
+}
+
+.step .n {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.step:hover .n {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 5px 5px 0 var(--line);
+}
+
+.me {
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.me:hover {
+  transform: rotate(-1deg) translateY(-4px);
+  box-shadow: 10px 10px 0 var(--line);
+}
+
+.contact-row {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s ease;
+}
+
+.contact-row:hover {
+  transform: translateX(4px);
+}
+
+.copy-btn {
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.copy-btn:active {
+  transform: scale(0.95);
+}
+
+/* IntersectionObserver scroll reveals (non-gallery elements only) */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.58s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.58s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+}
+
+[data-reveal].me {
+  transform: rotate(-5deg) translate3d(0, 24px, 0);
+}
+
+[data-reveal].is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-reveal].me.is-in {
+  transform: rotate(-3deg) translate3d(0, 0, 0);
+}
+
+[data-reveal].me.is-in:hover {
+  transform: rotate(-1deg) translateY(-4px);
+}
+
+[data-reveal].svc.is-in:hover {
+  transform: translateY(-5px);
+}
+
+/* Video preview modal entrance */
+.modal-backdrop-in {
+  animation: backdropIn 0.2s ease both;
+}
+
+.modal-shell-in {
+  animation: modalShellIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroStageIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalShellIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Pause / Reduced motion guarantees */
+html.still [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+html.still [data-reveal].me {
+  transform: rotate(-3deg) !important;
+}
+
+html.still .vinyl-wrap {
+  transform: none !important;
+}
+
+html.still .sleeve {
+  transform: rotate(-5deg) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  [data-reveal].me {
+    transform: rotate(-3deg) !important;
+  }
+  .vinyl-wrap {
+    transform: none !important;
+  }
+  .sleeve {
+    transform: rotate(-5deg) !important;
+  }
+}
+

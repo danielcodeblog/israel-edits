@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CATEGORIES, CONTACTS, CREDITS, VideoTrack } from '../data/portfolio';
+import { CATEGORIES, CONTACTS, CREDITS, VideoTrack, WHATSAPP_URL } from '../data/portfolio';
 
 interface AboutAndContactProps {
   preselectedTrack: VideoTrack | null;
@@ -58,68 +58,36 @@ export function AboutAndContact({
       <section
         className="section wrap"
         id="about"
-        data-track="Track 06 · Liner notes"
+        data-track="Track 06 · About me"
         aria-labelledby="aboutTitle"
         style={{ paddingTop: 0 }}
       >
         <div className="about">
-          <div className="me" role="img" aria-label="Illustrated studio portrait of Israel">
+          <div className="me">
             <div className="frame">
-              <svg viewBox="0 0 240 300" className="w-full h-full" aria-hidden="true">
-                <defs>
-                  <pattern id="ankaraGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-                    <circle cx="12" cy="12" r="9" fill="none" stroke="#14102A" strokeWidth="1.5" opacity="0.16" />
-                  </pattern>
-                </defs>
-                <rect width="240" height="300" fill="#FFD21F" />
-                <rect width="240" height="300" fill="url(#ankaraGrid)" />
-                <circle cx="120" cy="130" r="68" fill="#FF4FA3" stroke="#14102A" strokeWidth="4" />
-                <path
-                  d="M52 290 C52 215 188 215 188 290 Z"
-                  fill="#2F4BFF"
-                  stroke="#14102A"
-                  strokeWidth="4"
-                />
-                <circle cx="120" cy="136" r="40" fill="#14102A" />
-                <path
-                  d="M72 130 C72 86 168 86 168 130"
-                  fill="none"
-                  stroke="#FFFDF6"
-                  strokeWidth="6"
-                  strokeLinecap="round"
-                />
-                <rect x="64" y="122" width="14" height="32" rx="6" fill="#C6F432" stroke="#14102A" strokeWidth="3" />
-                <rect x="162" y="122" width="14" height="32" rx="6" fill="#C6F432" stroke="#14102A" strokeWidth="3" />
-                <rect x="92" y="124" width="24" height="14" rx="4" fill="#FFFDF6" stroke="#14102A" strokeWidth="3" />
-                <rect x="124" y="124" width="24" height="14" rx="4" fill="#FFFDF6" stroke="#14102A" strokeWidth="3" />
-                <path d="M116 130 L124 130" stroke="#FFFDF6" strokeWidth="3" />
-                <path
-                  d="M106 154 Q120 165 134 154"
-                  fill="none"
-                  stroke="#FFD21F"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                />
-                <rect x="34" y="222" width="60" height="38" rx="4" fill="#FFFDF6" stroke="#14102A" strokeWidth="3" />
-                <circle cx="52" cy="241" r="7" fill="none" stroke="#14102A" strokeWidth="2.5" />
-                <circle cx="76" cy="241" r="7" fill="none" stroke="#14102A" strokeWidth="2.5" />
-                <path d="M44 260 L49 250 H79 L84 260" fill="none" stroke="#14102A" strokeWidth="2.5" />
-              </svg>
+              <img
+                src="/assets/aistudio/image_4c6a1317.png"
+                alt="Portrait of Israel (Is_3real) in the studio"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-[center_18%] block"
+              />
             </div>
             <span className="cap">hi, it&apos;s me</span>
           </div>
 
           <div>
             <h2 className="sec-title" id="aboutTitle" style={{ marginBottom: 24 }}>
-              Liner <em>notes</em>
+              About <em>me</em>
             </h2>
             <p>
-              I&apos;m Israel, a video editor in Nigeria. I cut events, vlogs, interviews and couple
-              films, and I care about pacing, sound and a look that matches the mood of the day.
+              I&apos;m Israel, and I post as <strong>Is_3real</strong>. I&apos;m a creative based
+              in Abuja. I direct, shoot and edit videos, and I&apos;m great at storytelling.
             </p>
             <p>
-              If you have footage and a feeling you want people to get, I can shape it into the
-              video.
+              I studied International Relations, so I&apos;m also good at communication and building
+              strong relationships with people. I&apos;m open to bookings for portrait films,
+              creative shoots, birthday shoots, event coverage, campaigns, and long-form videos
+              like YouTube vlogs, talking head videos, podcasts, etc.
             </p>
 
             <dl className="credits">
@@ -151,10 +119,20 @@ export function AboutAndContact({
               Tell me about your event, your channel or your story. I will reply with questions and
               a quote.
             </p>
-            <div className="mt-7">
+            <div className="mt-7 flex flex-wrap gap-4">
+              <a
+                className="btn"
+                href={`${WHATSAPP_URL}?text=${encodeURIComponent(
+                  "Hi Israel, I'd like to book a video project with you.",
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Message on WhatsApp →
+              </a>
               <button
                 type="button"
-                className="btn"
+                className="btn alt"
                 onClick={() => {
                   setSubmitted(false);
                   setBriefOpen(true);
@@ -170,15 +148,38 @@ export function AboutAndContact({
               <div key={row.label} className="contact-row">
                 <div className="txt">
                   <span className="lab">{row.label}</span>
-                  <span className="val">{row.value}</span>
+                  {row.href ? (
+                    <a
+                      className="val underline decoration-white/40 underline-offset-4 hover:decoration-white"
+                      href={row.href}
+                      target={row.href.startsWith('http') ? '_blank' : undefined}
+                      rel={row.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    >
+                      {row.value}
+                    </a>
+                  ) : (
+                    <span className="val">{row.value}</span>
+                  )}
                 </div>
-                <button
-                  className="copy-btn"
-                  type="button"
-                  onClick={() => handleCopy(idx, row.value)}
-                >
-                  {copiedIdx === idx ? 'Copied' : 'Copy'}
-                </button>
+                <div className="flex items-center gap-2 shrink-0">
+                  {row.href && row.href.startsWith('https://wa.me/') && (
+                    <a
+                      className="copy-btn inline-flex items-center justify-center no-underline"
+                      href={row.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Chat ↗
+                    </a>
+                  )}
+                  <button
+                    className="copy-btn"
+                    type="button"
+                    onClick={() => handleCopy(idx, row.value)}
+                  >
+                    {copiedIdx === idx ? 'Copied' : 'Copy'}
+                  </button>
+                </div>
               </div>
             ))}
           </div>
@@ -188,7 +189,12 @@ export function AboutAndContact({
       <footer className="wrap">
         <div className="foot">
           <span>© {new Date().getFullYear()} Israel Edits</span>
-          <a href="#top">Back to top ↑</a>
+          <div className="flex items-center gap-6">
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              WhatsApp ↗
+            </a>
+            <a href="#top">Back to top ↑</a>
+          </div>
         </div>
       </footer>
 
@@ -234,23 +240,35 @@ export function AboutAndContact({
               <div className="space-y-4 py-4">
                 <div className="p-4 border-2 border-[var(--line)] bg-[var(--lime)] text-[#14102A]">
                   <p className="font-bold text-lg" style={{ fontFamily: 'var(--f-display)' }}>
-                    Brief logged for {name}
+                    Brief ready for {name}
                   </p>
                   <p className="text-sm mt-1">
-                    Project type: {projectType}. You can also message directly at{' '}
-                    <strong>ameduisrael673@gmail.com</strong> with your footage drive link.
+                    Project type: {projectType}. Send it directly to Israel on WhatsApp or email at{' '}
+                    <strong>ameduisrael673@gmail.com</strong>.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => {
-                    setBriefOpen(false);
-                    setSubmitted(false);
-                  }}
-                >
-                  Back to portfolio
-                </button>
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    className="btn"
+                    href={`${WHATSAPP_URL}?text=${encodeURIComponent(
+                      `Hi Israel, I'm ${name} (${email}). Project type: ${projectType}.${details ? ` Details: ${details}` : ''}`,
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Send on WhatsApp →
+                  </a>
+                  <button
+                    type="button"
+                    className="btn alt"
+                    onClick={() => {
+                      setBriefOpen(false);
+                      setSubmitted(false);
+                    }}
+                  >
+                    Back to portfolio
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmitBrief} className="space-y-4">

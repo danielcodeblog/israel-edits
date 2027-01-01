@@ -38,6 +38,7 @@ export function Navbar({ onToggleTheme, theme }: NavbarProps): React.JSX.Element
           </a>
         </div>
       </div>
+      <div className="scroll-progress" aria-hidden="true" />
     </header>
   );
 }

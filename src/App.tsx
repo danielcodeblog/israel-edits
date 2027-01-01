@@ -8,6 +8,7 @@ import { NowPlayingBar } from './components/NowPlayingBar';
 import { CategoryTicker, OnRotation, ServicesAndProcess } from './components/RotationAndServices';
 import { Tracklist } from './components/Tracklist';
 import { VideoTrack } from './data/portfolio';
+import { initScrollMotion } from './utils/scrollMotion';
 
 function getInitialTheme(): 'light' | 'dark' {
   try {
@@ -34,6 +35,8 @@ export default function App(): React.JSX.Element {
       // ignore storage errors
     }
   }, [theme]);
+
+  useEffect(() => initScrollMotion(), []);
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));

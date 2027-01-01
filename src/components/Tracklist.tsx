@@ -239,14 +239,14 @@ export function Tracklist({ onBookSimilar }: TracklistProps): React.JSX.Element 
 
       {activeTrack && activeCategory && (
         <div
-          className="fixed inset-0 z-70 flex items-center justify-center p-4 bg-[#14102A]/80 backdrop-blur-xs"
+          className="modal-backdrop-in fixed inset-0 z-70 flex items-center justify-center p-4 bg-[#14102A]/80 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-labelledby="modalTrackTitle"
           onClick={() => setActiveTrack(null)}
         >
           <div
-            className="w-full max-w-4xl max-h-[92vh] overflow-y-auto border-2 border-[var(--line)] bg-[var(--card)] text-[var(--card-fg)] shadow-[10px_10px_0_var(--line)]"
+            className="modal-shell-in w-full max-w-4xl max-h-[92vh] overflow-y-auto border-2 border-[var(--line)] bg-[var(--card)] text-[var(--card-fg)] shadow-[10px_10px_0_var(--line)]"
             onClick={(e) => e.stopPropagation()}
           >
             {activeVimeoId ? (
