@@ -66,10 +66,10 @@ export function AboutAndContact({
           <div className="me">
             <div className="frame">
               <img
-                src="/assets/aistudio/image_4c6a1317.png"
+                src="/assets/aistudio/6B01353C-F86C-4DDA-8A90-4E1D6E0FDCC9_59ed229e.jpg"
                 alt="Portrait of Israel (Is_3real) in the studio"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-[center_18%] block"
+                className="w-full h-full object-cover object-[45%_15%] block"
               />
             </div>
             <span className="cap">hi, it&apos;s me</span>
